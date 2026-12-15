@@ -22,6 +22,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntOffset
 import com.blueray.rowsandcolumns.measurements.custom_layout.LazyMindMap
 import com.blueray.rowsandcolumns.measurements.custom_layout.MindMapItem
+import com.blueray.rowsandcolumns.performance.ImageLoading
+import com.blueray.rowsandcolumns.performance.MyScreen
 import com.blueray.rowsandcolumns.side_effect.DisposableEffectDemo
 import com.blueray.rowsandcolumns.side_effect.LaunchedEffectDemo
 import com.blueray.rowsandcolumns.side_effect.NoEffectSnackbarList
@@ -34,8 +36,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RowsAndColumnsTheme {
-                val dummyItems = remember { List(100) { "Item #$it" } }
-                NoEffectSnackbarList(items = dummyItems)
+//                val dummyItems = remember { List(100) { "Item #$it" } }
+//                NoEffectSnackbarList(items = dummyItems)
+                ImageLoading()
             }
 //            RowsAndColumnsTheme {
 //                Scaffold(

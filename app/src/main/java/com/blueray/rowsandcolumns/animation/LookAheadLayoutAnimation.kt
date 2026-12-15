@@ -2,7 +2,6 @@ package com.blueray.rowsandcolumns.animation
 
 import androidx.compose.animation.core.AnimationVector2D
 import androidx.compose.animation.core.DeferredTargetAnimation
-import androidx.compose.animation.core.ExperimentalAnimatableApi
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -41,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import com.blueray.rowsandcolumns.ui.theme.RowsAndColumnsTheme
 
-@OptIn(ExperimentalAnimatableApi::class)
 @Composable
 fun LookaheadLayoutAnimations(modifier: Modifier = Modifier) {
     var horizontalArrangement by remember {
@@ -162,7 +160,6 @@ fun AnimatedFlowRow(
     }
 }
 
-@OptIn(ExperimentalAnimatableApi::class)
 fun Modifier.animateLayoutChanges(
     scope: LookaheadScope,
     positionAnimation: DeferredTargetAnimation<IntOffset, AnimationVector2D>
@@ -177,13 +174,12 @@ fun Modifier.animateLayoutChanges(
     ))
 }
 
-data class AnimateLayoutChangesElement @OptIn(ExperimentalAnimatableApi::class) constructor(
+data class AnimateLayoutChangesElement constructor(
     private val scope: LookaheadScope,
     private val positionAnimation: DeferredTargetAnimation<IntOffset, AnimationVector2D>,
     private val sizeAnimation: DeferredTargetAnimation<IntSize, AnimationVector2D>,
 ): ModifierNodeElement<AnimateLayoutChangesNode>() {
 
-    @OptIn(ExperimentalAnimatableApi::class)
     override fun create(): AnimateLayoutChangesNode {
         return AnimateLayoutChangesNode(
             scope = scope,
@@ -195,13 +191,12 @@ data class AnimateLayoutChangesElement @OptIn(ExperimentalAnimatableApi::class) 
     override fun update(node: AnimateLayoutChangesNode) = Unit
 }
 
-class AnimateLayoutChangesNode @OptIn(ExperimentalAnimatableApi::class) constructor(
+class AnimateLayoutChangesNode constructor(
     private val scope: LookaheadScope,
     private val positionAnimation: DeferredTargetAnimation<IntOffset, AnimationVector2D>,
     private val sizeAnimation: DeferredTargetAnimation<IntSize, AnimationVector2D>,
 ) : ApproachLayoutModifierNode, Modifier.Node() {
 
-    @OptIn(ExperimentalAnimatableApi::class)
     override fun Placeable.PlacementScope.isPlacementApproachInProgress(
         lookaheadCoordinates: LayoutCoordinates
     ): Boolean {
@@ -213,13 +208,11 @@ class AnimateLayoutChangesNode @OptIn(ExperimentalAnimatableApi::class) construc
         return !positionAnimation.isIdle
     }
 
-    @OptIn(ExperimentalAnimatableApi::class)
     override fun isMeasurementApproachInProgress(lookaheadSize: IntSize): Boolean {
         sizeAnimation.updateTarget(lookaheadSize, coroutineScope, tween(1500))
         return !sizeAnimation.isIdle
     }
 
-    @OptIn(ExperimentalAnimatableApi::class)
     override fun ApproachMeasureScope.approachMeasure(
         measurable: Measurable,
         constraints: Constraints
