@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.IntOffset
 import com.blueray.rowsandcolumns.measurements.custom_layout.LazyMindMap
 import com.blueray.rowsandcolumns.measurements.custom_layout.MindMapItem
 import com.blueray.rowsandcolumns.performance.ImageLoading
+import com.blueray.rowsandcolumns.performance.LazyListPerformance
 import com.blueray.rowsandcolumns.performance.MyScreen
 import com.blueray.rowsandcolumns.side_effect.DisposableEffectDemo
 import com.blueray.rowsandcolumns.side_effect.LaunchedEffectDemo
@@ -38,7 +39,9 @@ class MainActivity : ComponentActivity() {
             RowsAndColumnsTheme {
 //                val dummyItems = remember { List(100) { "Item #$it" } }
 //                NoEffectSnackbarList(items = dummyItems)
-                ImageLoading()
+//                ImageLoading()
+//                MyScreen()
+                LazyListPerformance()
             }
 //            RowsAndColumnsTheme {
 //                Scaffold(
