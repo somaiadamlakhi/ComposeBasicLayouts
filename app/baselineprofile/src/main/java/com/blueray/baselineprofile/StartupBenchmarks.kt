@@ -64,7 +64,6 @@ class StartupBenchmarks {
                 startActivityAndWait()
                 scrollThroughMainList()
 
-                // TODO Add interactions to wait for when your app is fully drawn.
                 // The app is fully drawn when Activity.reportFullyDrawn is called.
                 // For Jetpack Compose, you can use ReportDrawn, ReportDrawnWhen and ReportDrawnAfter
                 // from the AndroidX Activity library.
