@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "RowsAndColumns"
 include(":app")
+include(":app:baselineprofile")
